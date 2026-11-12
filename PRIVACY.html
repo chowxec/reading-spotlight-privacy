@@ -48,7 +48,7 @@
 <body>
   <main>
     <h1>Reading Spotlight Privacy Policy</h1>
-    <p>Last updated: September 7, 2026</p>
+    <p>Last updated: November 12, 2026</p>
 
     <p>
       Reading Spotlight is a Chrome extension that improves reading focus on the active web page.
@@ -64,6 +64,14 @@
       it can place the focus layer, reading ruler, progress indicator, and typography controls.
       It also uses the active tab's URL and hostname to determine whether the site is excluded and,
       when reading progress saving is enabled, to create a hashed page key.
+    </p>
+    <p>
+      If the optional "Stay on within a site" setting is turned on (it is off by default), a tab
+      where the user has activated Reading Spotlight keeps the reading layer when it moves to
+      another page of the same site, meaning pages with the same scheme, host name, and port. This
+      uses the access Chrome granted for that activation, which ends when the tab moves to a page
+      where any of those differ; Reading Spotlight does not observe other tabs or request
+      additional permissions for it.
     </p>
     <p>
       This processing happens locally in the browser. Reading Spotlight does not monitor background
@@ -118,7 +126,10 @@
     <h2>Permissions</h2>
     <p>
       Reading Spotlight uses <code>activeTab</code> and <code>scripting</code> to inject the reading
-      layer only after a user action on the current tab. It uses <code>storage</code> to save user
+      layer only after a user action on the current tab. With the optional "Stay on within a site"
+      setting, that same grant is reused for later pages with the same scheme, host name, and port
+      in that tab. It uses
+      <code>storage</code> to save user
       preferences and optional local progress. It uses <code>contextMenus</code> to provide a toggle
       command from the page context menu.
     </p>
